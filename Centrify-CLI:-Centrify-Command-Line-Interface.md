@@ -38,7 +38,7 @@ Options are generally... optional.  There may be several ways to accomplish the 
 Most options can be saved in the configuration files centrifycli.config and centrifycli.servers.
 
 <table>
-        <tr><th>Option</th><th>Description</th></tr>
+        <tr><th width="30%">Option</th><th>Description</th></tr>
         <tr><td colspan="2"><b>Connection And Destination</b></td></tr>
         <tr><td>-url | --url              </td><td>Centrify service URL.</td></tr>
         <tr><td>-t | --timeout            </td><td>Time in seconds to wait for responses, default: 60.  -1 is infinite (although the service times out after 5 minutes.)</td></tr>
