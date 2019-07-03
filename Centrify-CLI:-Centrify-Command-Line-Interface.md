@@ -85,17 +85,11 @@ Most operations require authentication against a remote server.  This can be don
 The username may be stored in the profile without the password being in the file, at which point the authorization will (of course) fail if the password is not provided on the command line via -pw during invocation.
 
 ### OAuth
-Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centirfy CLI]].
-
 OAuth allows authenticating a token that will time out eventually (five hours is the default, configured in the Web App settings page of the management portal), but can be used without additional authentication until then... and does not require an account password after that.
 
-To get a token, use the "requestToken" command (with appropriate credentials).  Note that the token is quite long; over 600 characters.  So it may not always be practical to pass it using the `-token` command line option.  Instead, you can pass it once with `-token _token_ saveToken`, and it will be used in future communications.  (The token can also be stored for a specific profile.)
+_**Warning: If/when the token expires, it is still the default authentication mechanism for the profile or configuration.  Pass an empty value to clear it.)**_
 
-Warning: If/when the token expires, it is still the default authentication mechanism for the profile or configuration.  Pass an empty value to clear it.)
-
-Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (') when on the command line.
-
-Example: `ccli -token "https://myco.my.centrify.com/sysinfo/dummy?state=Y2LL3XV5scOlfFN&access_token=eyJhbGciOiJSU..."`
+Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centirfy CLI]] for mkore information about configuring the service and using tokens with Centrify CLI.
 
 ### User/Password Authentication
 The alternative to OAuth is to specify the user name and password, using -u and -pw.  These can be stored in the configuration or in a profile, such that they need not be provided each time.  Note that users that require MFA cannot authenticate via this method.  Also note the password will not be saved to config by default; you must provide the `-savepw` option to do so (not recommended) which will save the password in clear text.
@@ -106,12 +100,12 @@ Profiles hold server connection parameters.  _The typical user will not need pro
 ### Creating a Profile
 Create a profile by setting the appropriate configuration via command line args and use 'saveprofile'.
 
-`OAuth version:`
-  `ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com -app MyCliApp`
-  `ccli requesttoken -p MyProfile`
+`OAuth version:
+  ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com -app MyCliApp
+  ccli requesttoken -p MyProfile
 
-`User version:`
-  `ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com`
+User version:
+  ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com`
 
 ### List Existing Profiles
 Use the 'listporfiles' command: `ccli listprofiles`
