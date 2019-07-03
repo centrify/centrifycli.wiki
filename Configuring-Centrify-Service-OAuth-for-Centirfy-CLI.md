@@ -1,6 +1,6 @@
 Before Centrify CLI can use OAuth against the service, the service must be configured.  This requires a few steps:
 
-## Add the OAuth Web App
+# Add the OAuth Web App
 * In the management console, Select Apps -> Web Apps, then Click 'Add Web Apps'
 * Select Custom, search for and add OAuth Client.
 * Update Settings of the OAuth Client App:
@@ -18,3 +18,31 @@ Before Centrify CLI can use OAuth against the service, the service must be confi
   * Under Permissions Tab:
     * Add users that will need OAuth token access; default permissions are fine.
 * Save the application
+
+# Using OAuth With Centrify CLI
+
+## Requesting a Token
+To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application id, and user name no longer need to be provided):
+
+`ccli saveconfig -o -url https://myco.my.centrify.com -u myuser@myco.com -app CentrifyCLI`<br>
+`ccli requesttoken -pw superscretpw`
+
+The _requesttoken_ command will automatically save the token for use with the default config for future use.
+
+## Providing a token
+Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (") when on the command line.  Because tokens are large (600+ characters), you will want to save the token with the config for furure use.
+
+Examples:<br>
+`ccli saveconfig -o -token "https://myco.my.centrify.com/sysinfo/dummy?state=Y2LL3XV5scOlfFN&access_token=eyJhbGciOiJSU..."`<br>
+`ccli saveconfig -o -token "encoded token string"`
+
+## Running Centrify CLI with OAuth
+Once configured and a token has been saved with the default config, Centrify CLI can easily make any REST calls the OAuth scopes allow without needing to provide authenication arguments (until token expires):
+
+`ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}"`
+
+## Expired Tokens
+
+When a token expires, running Centrify CLI will result in an authentication error.  At this point, simply request a new token as before to retrieve/save an updated token:
+
+`ccli requesttoken -pw superscretpw`
