@@ -85,7 +85,7 @@ Most operations require authentication against a remote server.  This can be don
 The username may be stored in the profile without the password being in the file, at which point the authorization will (of course) fail if the password is not provided on the command line via -pw during invocation.
 
 ### OAuth
-Before Centrify CLI can use OAuth against the service, the service must be configured.  See xxx.
+Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centirfy CLI]].
 
 OAuth allows authenticating a token that will time out eventually (five hours is the default, configured in the Web App settings page of the management portal), but can be used without additional authentication until then... and does not require an account password after that.
 
