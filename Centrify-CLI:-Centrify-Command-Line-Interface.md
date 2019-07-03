@@ -108,7 +108,7 @@ User version:
   ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com`
 
 ### List Existing Profiles
-Use the 'listporfiles' command: `ccli listprofiles`
+Use the 'listprofiles' command: `ccli listprofiles`
 
 ### Use a Profile for a REST command
 Provide profile command line arg with the name of the Profile: `ccli /UserMgmt/GetUserAttributes -ja ID="cdsuser1@myco.com" -p MyProfile`
