@@ -37,29 +37,30 @@ Options are generally... optional.  There may be several ways to accomplish the 
 
 Most options can be saved in the configuration files centrifycli.config and centrifycli.servers.
 
-|Option|Description|
-|---|---|
-|**Connection And Destination**|
-|-url, --url|Centrify service URL.|
-|-t, --timeout|Time in seconds to wait for responses, default: 60.  -1 is infinite (although the service times out after 5 minutes.)|
-|**REST API JSON Input (in order of precedence)**|       
-|-i, --stdin|Read JSON from STDIN for the command.  Without this, pipes/stdin are ignored.|
-|-j, --json|Json from signle command line argument|
-|-f, --file|Load JSON from specified file.|
-|-ja, --jarg|Build JSON from one or more command line args|
-|**Authentication**|
-|-u, --user|Authorized user (oauth or interactive) to run the command as.|
-|-pw, --password|User secret (OAuth) or password (interactive).|
-|-token, --token|OAuth Token or response URI.  Enclose in quotes.  Can be saved to config with saveToken command.|
-|-app, --appid|OAuth application ID.|
-|**Configuration**|
-|-p, --profile|Profile name to load/save.|
-|-s, --silent|Only display REST/error output, no progress/troubleshooting text.|
-|-o, --overwrite|Enable overwrite the current configuration/default profile on save.|
-|-savepw, --savepassword|Persist password in (clear text) to config/profile when saved (not recommended).|
-|-?, -h, --help|Show help information.|
-|**Internal (not generally needed)**|
-|-apilist, --apilist|Overrides the cached API list with an external one.  This is a file containing Swagger output.|
+<table>
+        <tr><th>Option</th><th>Description</th></tr>
+        <tr><td colspan="2"><b>Connection And Destination</b></td></tr>
+        <tr><td>-url | --url              </td><td>Centrify service URL.</td></tr>
+        <tr><td>-t | --timeout            </td><td>Time in seconds to wait for responses, default: 60.  -1 is infinite (although the service times out after 5 minutes.)</td></tr>
+        <tr><td colspan="2"><b>Centrify REST API JSON Input (in order of precedence)</b></td></tr>        
+        <tr><td>-i | --stdin              </td><td>Read JSON from STDIN for the command.  Without this, pipes/stdin are ignored.</td></tr>
+        <tr><td>-j | --json               </td><td>Json from signle command line argument</td></tr>
+        <tr><td>-f | --file               </td><td>Load JSON from specified file.</td></tr>
+        <tr><td>-ja | --jarg              </td><td>Build JSON from one or more command line args</td></tr>
+        <tr><td colspan="2"><b>Authentication</b></td></tr>
+        <tr><td>-u | --user               </td><td>Authorized user (oauth or interactive) to run the command as.</td></tr>
+        <tr><td>-pw | --password          </td><td>User secret (OAuth) or password (interactive).</td></tr>
+        <tr><td>-token | --token          </td><td>OAuth Token or response URI.  Enclose in quotes.  Can be saved to config with saveToken command.</td></tr>
+        <tr><td>-app | --appid            </td><td>OAuth application ID.</td></tr>
+        <tr><td colspan="2"><b>Configuration</b></td></tr>        
+        <tr><td>-p | --profile            </td><td>Profile name to load/save.</td></tr>
+        <tr><td>-s | --silent             </td><td>Only display REST/error output, no progress/troubleshooting text.</td></tr>
+        <tr><td>-o | --overwrite          </td><td>Enable overwrite the current configuration/default profile on save.</td></tr>
+        <tr><td>-savepw | --savepassword  </td><td>Persist password in (clear text) to config/profile when saved (not recommended).</td></tr>
+        <tr><td>-? | -h | --help          </td><td>Show help information.</td></tr>
+        <tr><td colspan="2"><b>Internal (not generally needed)</b></td></tr>        
+        <tr><td>-apilist | --apilist      </td><td>Overrides the cached API list with an external one.  This is a file containing Swagger output.</td></tr>
+</table>
 
 ## Files and Directories
 Centrify CLI looks in the user's home directory for its saved configuration.
