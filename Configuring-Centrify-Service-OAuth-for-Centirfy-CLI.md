@@ -25,7 +25,7 @@ Before Centrify CLI can use OAuth against the service, the service must be confi
 To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application id, and user name no longer need to be provided):
 
 `ccli saveconfig -o -url https://myco.my.centrify.com -u myuser@myco.com -app CentrifyCLI`<br>
-`ccli requesttoken -pw superscretpw`
+`ccli requesttoken -pw supersecretpw`
 
 The _requesttoken_ command will automatically save the token for use with the default config for future use.
 
