@@ -45,4 +45,4 @@ Once configured and a token has been saved with the default config, Centrify CLI
 
 When a token expires, running Centrify CLI will result in an authentication error.  At this point, simply request a new token as before to retrieve/save an updated token:
 
-`ccli requesttoken -pw superscretpw`
+`ccli requesttoken -pw supersecretpw`
