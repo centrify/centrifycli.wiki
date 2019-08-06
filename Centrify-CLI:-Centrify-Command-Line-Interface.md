@@ -1,8 +1,16 @@
-# Overview
+# Overview of Centrify CLI
 Centrify CLI (ccli), built with .net Core 2.2, provides a command line interface to the Centrify REST API. Features include:
 * List and search of Centrify API endpoints.
 * JSON Schemas of Centrify API endpoints.
 * Handling of Authentication through OAuth or user/password.
+
+The following documentation provides details around the following:
+* General Usage
+* Options to Centrify CLI
+* Files and Directories Included with Centrify CLI
+* Authenticating Centrify CLI
+* Profiles for Centrify CLI
+* Example CLI
 
 ## General Usage
 Each invocation requires a command and optional parameters.
@@ -32,7 +40,7 @@ There is one command per invocation. It must be the first parameter, with no pre
   * version: Shows Centrify CLI and cloud versions.
   * help: Displays help.
 
-### Options
+## Options for Centrify CLI
 Options are just that, optional. There may be several ways to accomplish the same goal, using different options. For example, authentication could be accomplished by one of the following avenues:
 * username/password in the command line. 
 * in the config file server.
@@ -68,7 +76,7 @@ Most options can be saved in the configuration files centrifycli.config and cent
         <tr><td>-apilist | --apilist      </td><td>Overrides the cached API list with an external one.  This is a file containing Swagger output.</td></tr>
 </table>
 
-## Files and Directories
+## Files and Directories Included with Centrify CLI
 Centrify CLI looks in the user's home directory for its saved configuration.
 * `centrifycli.config` contains saved configuration including default profile.
 * `centrifycli.servers` contains any custom saved server profiles and facilitates switching between several accounts or servers.
@@ -83,7 +91,7 @@ There are _several_ possible sources of configuration values. They are processed
 * The command-line may specify a <code>profile</code> from the `centrifycli.servers` file; if so, the profile is loaded and replaces the default profile from <code>config</code>.
 * The command-line may have individually-specified values - they override everything else and are processed last.
 
-## Authentication
+## Authenticating Centrify CLI
 Most operations require authentication against a remote server. This can be done through OAuth Token or user/password. In both cases, the values can be:
 * Passed in on the command line (and saved to configuration).
 * Loaded from configuration.
@@ -100,7 +108,7 @@ Before Centrify CLI can use OAuth against the service, the service must be confi
 ### User/Password Authentication
 The alternative to OAuth is to specify the user name and password using -u and -pw. These can be stored in the configuration or in a profile, such that they need not be provided each time. **Note**: Users that require MFA cannot authenticate through this method. Additionally, the password will not be saved to config by default, you must provide the `-savepw` option to do so (not recommended) and that will save the password in clear text.
 
-## Profiles
+## Profiles for Centrify CLI
 Profiles hold server connection parameters. These are for users switching between multiple Centrify tenants or users regularly. **Note**: The typical user will not need profiles, as the centrifycli.config file contains a default profile. 
 
 ### Creating a Profile
@@ -113,33 +121,33 @@ Create a profile by setting the appropriate configuration through command line a
 User version:
   ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com`
 
-### List Existing Profiles
+### List of Existing Profiles
 Use the 'listprofiles' command: `ccli listprofiles`
 
 ### Use a Profile for a REST command
 Provide profile command line arg with the name of the Profile: `ccli /UserMgmt/GetUserAttributes -ja ID="cdsuser1@myco.com" -p MyProfile`
 
-# Examples
+## Example CLI
 
-## List API Endpoints relating to "secrets"
+### List API Endpoints relating to "secrets"
 `ccli findapi secret`
 
-## Configure ccli to connect to a server by default:
+### Configuring ccli to connect to a server by default:
 
-### Example before configuring:
+**Example before configuring**:
 `ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}"`
 
-Response:
+**Response**:
 `Could not find config file C:\Users\cliuser\centrifycli.config
 Exception: Exception: Invalid URI: The format of the URI could not be determined.'
 
-### Running with command-line authentication:
+**Running with command-line authentication**:
 `ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}" -user admin@myco.com -pw supersecretpwd -url https://myco.my.centrify.com`
 
-### Saving Authentication to the default configuration
+**Saving Authentication to the default configuration**:
 `ccli saveConfig -user admin@myco.com -url https://myco.my.centrify.com`
 
-Running with the configured (_non-explicit_) authentication
+**Running with the configured (_non-explicit_) authentication**:
 This time it picks it up from the configuration file at ${UserHome}/centrifycli.config
 
 `ccli /ServerManage/GetSecretsAndFolders -pw supersecretpwd -j "{'Parent': '' }"
