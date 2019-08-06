@@ -4,7 +4,7 @@ Centrify CLI (ccli), built with .net Core 2.2, provides a command line interface
 * JSON Schemas of Centrify API endpoints.
 * Handling of Authentication through OAuth or user/password.
 
-The following documentation provides details around the following:
+The following documentation provides details around key Centrify CLI components:
 * General Usage
 * Options to Centrify CLI
 * Files and Directories Included with Centrify CLI
