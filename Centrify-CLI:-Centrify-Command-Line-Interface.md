@@ -33,13 +33,13 @@ There is one command per invocation. It must be the first parameter, with no pre
   * help: Displays help.
 
 ### Options
-Options are just that, optional. There may be several ways to accomplish the same goal, using different options. For example, authentication could be accomplished by:
+Options are just that, optional. There may be several ways to accomplish the same goal, using different options. For example, authentication could be accomplished by one of the following avenues:
 * username/password in the command line. 
 * in the config file server.
 * as specified in a profile. 
 * through OAuth token at the command line.
 * the token file. 
-Similarly, an API command may not require any parameters.If it does, the JSON input could be specified on the command line, or in a file named on the command line, or piped in through stdin as specified on the command line.
+Similarly, an API command may not require any parameters. If it does, the JSON input could be specified on the command line, or in a file named on the command line, or piped in through stdin as specified on the command line.
 
 Most options can be saved in the configuration files centrifycli.config and centrifycli.servers.
 
@@ -81,7 +81,7 @@ Centrify CLI looks in the user's home directory for its saved configuration.
 There are _several_ possible sources of configuration values. They are processed in the following order:
 * `centrifycli.config` for general configuration and the default profile.
 * The command-line may specify a <code>profile</code> from the `centrifycli.servers` file; if so, the profile is loaded and replaces the default profile from <code>config</code>.
-* The command-line may have individually-specified values - those override everything else and are processed last.
+* The command-line may have individually-specified values - they override everything else and are processed last.
 
 ## Authentication
 Most operations require authentication against a remote server. This can be done through OAuth Token or user/password. In both cases, the values can be:
@@ -98,7 +98,7 @@ _**Warning: If/when the token expires, it is still the default authentication me
 Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centirfy CLI]] for more information about configuring the service and using tokens with Centrify CLI.
 
 ### User/Password Authentication
-The alternative to OAuth is to specify the user name and password using -u and -pw. These can be stored in the configuration or in a profile, such that they need not be provided each time. **Note**: Users that require MFA cannot authenticate through this method. Also  the password will not be saved to config by default, you must provide the `-savepw` option to do so (not recommended) and that will save the password in clear text.
+The alternative to OAuth is to specify the user name and password using -u and -pw. These can be stored in the configuration or in a profile, such that they need not be provided each time. **Note**: Users that require MFA cannot authenticate through this method. Additionally, the password will not be saved to config by default, you must provide the `-savepw` option to do so (not recommended) and that will save the password in clear text.
 
 ## Profiles
 Profiles hold server connection parameters. These are for users switching between multiple Centrify tenants or users regularly. **Note**: The typical user will not need profiles, as the centrifycli.config file contains a default profile. 
