@@ -34,10 +34,10 @@ There is one command per invocation. It must be the first parameter, with no pre
 
 ### Options
 Options are just that, optional. There may be several ways to accomplish the same goal, using different options. For example, authentication could be accomplished by:
-* username/password in the command line 
-* in the config file 
-* as specified in a server profile 
-* through OAuth token at the command line or 
+* username/password in the command line. 
+* in the config file server.
+* as specified in a profile. 
+* through OAuth token at the command line.
 * the token file. 
 Similarly, an API command may not require any parameters.If it does, the JSON input could be specified on the command line, or in a file named on the command line, or piped in through stdin as specified on the command line.
 
