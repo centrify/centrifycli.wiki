@@ -1,10 +1,15 @@
-Before Centrify CLI can use OAuth against the service, the service must be configured.  This requires a few steps:
+# Centrify OAuth Service for Centirfy CLI
+Before Centrify CLI can use OAuth against the service, the service must be configured. To configure the service, perform the following steps.
+The following documentation provides details around the following Centrify OAuth service components:
+* Adding the OAuth Web Application
+* Using OAuth With Centrify CLI
 
-# Add the OAuth Web App
-* In the management console, Select Apps -> Web Apps, then Click 'Add Web Apps'
-* Select Custom, search for and add OAuth Client.
-* Update Settings of the OAuth Client App:
-  * Under Settings Tab:
+## Adding the OAuth Web Application
+To add OAuth web application, perform the following steps:
+1. In the management console, navigate to **Apps **> **Web Apps** > then click **Add Web Apps**.
+1. Select **Custom** and search for and add **OAuth Client**.
+1. Update the settings of the OAuth Client Application by doing the following:
+* Under Settings Tab:
     * Application ID: Set to "CentrifyCLI" (Centrify CLI defaults to this value).
   * Under General Tab:
     *  Issuer: Set to your fully-qualified tenant URL. E.g. https://myco.mycentrify.com/
@@ -17,11 +22,11 @@ Before Centrify CLI can use OAuth against the service, the service must be confi
     * Add a scope named "ccli".  That is the only scope the application will look for.  The "REST Regex" is the pattern you wish to enable for the Centrify CLI; documentation is at https://developer.centrify.com/reference.   For example, a scope of ".*" will enable all API calls, while "UserMgmt/.*" would restrict calls to just the User Management section. Security best practice recommends this setting be the minimal set of APIs needed.
   * Under Permissions Tab:
     * Add users that will need OAuth token access; default permissions are fine.
-* Save the application
+1. Save the application.
 
-# Using OAuth With Centrify CLI
+## Using OAuth With Centrify CLI
 
-## Requesting a Token
+### Requesting a Token
 To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application id, and user name no longer need to be provided):
 
 `ccli saveconfig -o -url https://myco.my.centrify.com -u myuser@myco.com -app CentrifyCLI`<br>
@@ -29,20 +34,27 @@ To get a token, use the "requestToken" command (with appropriate credentials).  
 
 The _requesttoken_ command will automatically save the token for use with the default config for future use.
 
-## Providing a token
+### Providing a token
 Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (") when on the command line.  Because tokens are large (600+ characters), you will want to save the token with the config for furure use.
 
 Examples:<br>
 `ccli saveconfig -o -token "https://myco.my.centrify.com/sysinfo/dummy?state=Y2LL3XV5scOlfFN&access_token=eyJhbGciOiJSU..."`<br>
 `ccli saveconfig -o -token "encoded token string"`
 
-## Running Centrify CLI with OAuth
-Once configured and a token has been saved with the default config, Centrify CLI can easily make any REST calls the OAuth scopes allow without needing to provide authenication arguments (until token expires):
+### Running Centrify CLI with OAuth
+Once configured and a token has been saved w
+***
+ith the default config, Centrify CLI can easily make any REST calls the OAuth scopes allow without needing to provide authenication arguments (until token expires):
 
 `ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}"`
 
-## Expired Tokens
+### Expired Tokens
 
 When a token expires, running Centrify CLI will result in an authentication error.  At this point, simply request a new token as before to retrieve/save an updated token:
 
 `ccli requesttoken -pw supersecretpw`
+***
+
+***
+
+***
