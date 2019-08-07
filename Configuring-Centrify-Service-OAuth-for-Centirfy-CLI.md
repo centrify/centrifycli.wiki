@@ -9,9 +9,9 @@ To add OAuth web application, perform the following steps:
 1. In the management console, navigate to **Apps** > **Web Apps** > then click **Add Web Apps**.
 1. Select **Custom** and search for and add **OAuth Client**.
 1. Update the settings of the OAuth Client Application by doing the following:
-* Under **Settings **tab:
+* Under **Settings** tab:
     * **Application ID**: Set to "CentrifyCLI" (Centrify CLI defaults to this value).
-  * Under **General **tab:
+  * Under **General** tab:
     *  **Issuer**: Set to your fully-qualified tenant URL (example: https://myco.mycentrify.com/).
     * Client ID Type: Confidential
     * Uncheck the Must be OAuth Client checkbox. (Or you can create a special cloud OAuth user just for this purpose.)
