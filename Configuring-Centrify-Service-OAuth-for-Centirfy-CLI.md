@@ -15,7 +15,7 @@ To add OAuth web application, perform the following steps:
     *  **Issuer**: Set to your fully-qualified tenant URL (example: https://myco.mycentrify.com/).
     * **Client ID Type**: Confidential
     * Uncheck the 'Must be OAuth Client' checkbox. (Or you can create a special cloud OAuth user just for this purpose.)
-  * Under **Tokens **tab:
+  * Under **Tokens** tab:
     * Check 'Client Credentials' under 'Auth Methods'. You can uncheck other 'Auth Methods' if desired.
     * You can accept the defaults or change the token lifetime. To reduce re-authentication (which requires human intervention), you may prefer a longer token lifetime.
   * Under **Scope** tab:
