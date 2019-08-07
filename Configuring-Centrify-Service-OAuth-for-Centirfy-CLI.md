@@ -13,14 +13,14 @@ To add OAuth web application, perform the following steps:
     * **Application ID**: Set to "CentrifyCLI" (Centrify CLI defaults to this value).
   * Under **General** tab:
     *  **Issuer**: Set to your fully-qualified tenant URL (example: https://myco.mycentrify.com/).
-    * Client ID Type: Confidential
-    * Uncheck the Must be OAuth Client checkbox. (Or you can create a special cloud OAuth user just for this purpose.)
-  * Under Tokens Tab:
+    * **Client ID Type**: Confidential
+    * Uncheck the 'Must be OAuth Client' checkbox. (Or you can create a special cloud OAuth user just for this purpose.)
+  * Under **Tokens **tab:
     * Check 'Client Credentials' under 'Auth Methods'. You can uncheck other 'Auth Methods' if desired.
     * You can accept the defaults or change the token lifetime. To reduce re-authentication (which requires human intervention), you may prefer a longer token lifetime.
-  * Under Scope Tab:
-    * Add a scope named "ccli".  That is the only scope the application will look for.  The "REST Regex" is the pattern you wish to enable for the Centrify CLI; documentation is at https://developer.centrify.com/reference.   For example, a scope of ".*" will enable all API calls, while "UserMgmt/.*" would restrict calls to just the User Management section. Security best practice recommends this setting be the minimal set of APIs needed.
-  * Under Permissions Tab:
+  * Under **Scope** tab:
+    * Add a scope named "ccli". That is the only scope the application will look for. The "REST Regex" is the pattern you wish to enable for the Centrify CLI; documentation is at https://developer.centrify.com/reference. For example, a scope of ".*" will enable all API calls, while "UserMgmt/.*" would restrict calls to just the User Management section. Security best practice recommends this setting be the minimal set of APIs needed.
+  * Under **Permissions** tab:
     * Add users that will need OAuth token access; default permissions are fine.
 1. Save the application.
 
@@ -35,7 +35,7 @@ To get a token, use the "requestToken" command (with appropriate credentials).  
 The _requesttoken_ command will automatically save the token for use with the default config for future use.
 
 ### Providing a token
-Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (") when on the command line.  Because tokens are large (600+ characters), you will want to save the token with the config for furure use.
+Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (") when on the command line.  Because tokens are large (600+ characters), you will want to save the token with the config for future use.
 
 Examples:<br>
 `ccli saveconfig -o -token "https://myco.my.centrify.com/sysinfo/dummy?state=Y2LL3XV5scOlfFN&access_token=eyJhbGciOiJSU..."`<br>
