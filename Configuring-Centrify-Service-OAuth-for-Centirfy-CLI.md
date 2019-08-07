@@ -53,8 +53,4 @@ ith the default config, Centrify CLI can easily make any REST calls the OAuth sc
 When a token expires, running Centrify CLI will result in an authentication error.  At this point, simply request a new token as before to retrieve/save an updated token:
 
 `ccli requesttoken -pw supersecretpw`
-***
 
-***
-
-***
