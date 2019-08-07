@@ -13,8 +13,8 @@ To add OAuth web application, perform the following steps:
     * **Application ID**: Set to "CentrifyCLI" (Centrify CLI defaults to this value).
   * Under **General** tab:
     *  **Issuer**: Set to your fully-qualified tenant URL (example: https://myco.mycentrify.com/).
-    * **Client ID Type**: Confidential
-    * Uncheck the 'Must be OAuth Client' checkbox. (Or you can create a special cloud OAuth user just for this purpose.)
+    * **Client ID Type**: Confidential.
+    * Uncheck the 'Must be OAuth Client' checkbox.**Note**: You can create a special cloud OAuth user just for this purpose.
   * Under **Tokens** tab:
     * Check 'Client Credentials' under 'Auth Methods'. You can uncheck other 'Auth Methods' if desired.
     * You can accept the defaults or change the token lifetime. To reduce re-authentication (which requires human intervention), you may prefer a longer token lifetime.
@@ -27,7 +27,7 @@ To add OAuth web application, perform the following steps:
 ## Using OAuth With Centrify CLI
 
 ### Requesting a Token
-To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application id, and user name no longer need to be provided):
+To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application ID, and user name no longer need to be provided):
 
 `ccli saveconfig -o -url https://myco.my.centrify.com -u myuser@myco.com -app CentrifyCLI`<br>
 `ccli requesttoken -pw supersecretpw`
@@ -35,7 +35,7 @@ To get a token, use the "requestToken" command (with appropriate credentials).  
 The _requesttoken_ command will automatically save the token for use with the default config for future use.
 
 ### Providing a token
-Centrify CLI accepts either the entire URI string or the token itself.  Because the URI string has command-line reserved characters (particularly & (ampersand)), it _**must**_ be enclosed in quotes (") when on the command line.  Because tokens are large (600+ characters), you will want to save the token with the config for future use.
+Centrify CLI accepts either the entire URI string or the token itself. The URI string has command-line reserved characters (particularly & (ampersand)), and it _**must**_ be enclosed in quotes (") when on the command line. Because tokens are large (600+ characters), you will want to save the token with the config for future use.
 
 Examples:<br>
 `ccli saveconfig -o -token "https://myco.my.centrify.com/sysinfo/dummy?state=Y2LL3XV5scOlfFN&access_token=eyJhbGciOiJSU..."`<br>
