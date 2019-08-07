@@ -6,7 +6,7 @@ The following documentation provides details around the following Centrify OAuth
 
 ## Adding the OAuth Web Application
 To add OAuth web application, perform the following steps:
-1. In the management console, navigate to **Apps **> **Web Apps** > then click **Add Web Apps**.
+1. In the management console, navigate to **Apps** > **Web Apps** > then click **Add Web Apps**.
 1. Select **Custom** and search for and add **OAuth Client**.
 1. Update the settings of the OAuth Client Application by doing the following:
 * Under **Settings **tab:
