@@ -19,7 +19,7 @@ To add OAuth web application, perform the following steps:
     * Check 'Client Credentials' under 'Auth Methods'. You can uncheck other 'Auth Methods' if desired.
     * You can accept the defaults or change the token lifetime. To reduce re-authentication (which requires human intervention), you may prefer a longer token lifetime.
   * Under **Scope** tab:
-    * Add a scope named "ccli". That is the only scope the application will look for. The "REST Regex" is the pattern you wish to enable for the Centrify CLI; documentation is at https://developer.centrify.com/reference. For example, a scope of ".*" will enable all API calls, while "UserMgmt/.*" would restrict calls to just the User Management section. Security best practice recommends this setting be the minimal set of APIs needed.
+    * Add a scope named "ccli". That is the only scope the application will look for. The "REST Regex" is the pattern you wish to enable for the Centrify CLI; documentation is at https://developer.centrify.com/reference. For example, a scope of **.** will enable all API calls, while **"UserMgmt/.** would restrict calls to just the User Management section. Security best practice recommends this setting be the minimal set of APIs needed.
   * Under **Permissions** tab:
     * Add users that will need OAuth token access; default permissions are fine.
 1. Save the application.
