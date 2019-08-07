@@ -14,7 +14,7 @@ To add OAuth web application, perform the following steps:
   * Under **General** tab:
     *  **Issuer**: Set to your fully-qualified tenant URL (example: https://myco.mycentrify.com/).
     * **Client ID Type**: Confidential.
-    * Uncheck the 'Must be OAuth Client' checkbox.**Note**: You can create a special cloud OAuth user just for this purpose.
+    * Uncheck the 'Must be OAuth Client' checkbox. **Note**: You can create a special cloud OAuth user just for this purpose.
   * Under **Tokens** tab:
     * Check 'Client Credentials' under 'Auth Methods'. You can uncheck other 'Auth Methods' if desired.
     * You can accept the defaults or change the token lifetime. To reduce re-authentication (which requires human intervention), you may prefer a longer token lifetime.
@@ -27,7 +27,7 @@ To add OAuth web application, perform the following steps:
 ## Using OAuth With Centrify CLI
 
 ### Requesting a Token
-To get a token, use the "requestToken" command (with appropriate credentials).  Saving the default config before makes this much more convenient (as URL, application ID, and user name no longer need to be provided):
+To get a token, use the "requestToken" command (with appropriate credentials). Saving the default config before makes this much more convenient (as URL, application ID, and user name no longer need to be provided):
 
 `ccli saveconfig -o -url https://myco.my.centrify.com -u myuser@myco.com -app CentrifyCLI`<br>
 `ccli requesttoken -pw supersecretpw`
