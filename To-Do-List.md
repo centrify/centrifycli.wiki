@@ -1,3 +1,4 @@
+* requesttoken verb should allow token to be written to standard out instead of file (save to external vault).  This mode should support piping when paired with silent.
 * Add support for OAuth refresh tokens
 * Add full MFA support for user/pwd login
 * Make OAuth scope configurable.
