@@ -70,7 +70,7 @@ Most options can be saved in the configuration files centrifycli.config and cent
         <tr><td>-p | --profile            </td><td>Profile name to load/save.</td></tr>
         <tr><td>-s | --silent             </td><td>Only displays REST/error output, no progress/troubleshooting text.</td></tr>
         <tr><td>-o | --overwrite          </td><td>Enables overwrite of the current configuration/default profile on save.</td></tr>
-        <tr><td>-savepw | --savepassword  </td><td>Persists password in (clear text) to config/profile when saved (not recommended).</td></tr>
+        <tr><td>-savepw | --savepassword  </td><td>Persists password (in clear text) to config/profile when saved (not recommended).</td></tr>
         <tr><td>-? | -h | --help          </td><td>Shows help information.</td></tr>
         <tr><td colspan="2"><b>Internal (not generally needed)</b></td></tr>        
         <tr><td>-apilist | --apilist      </td><td>Overrides the cached API list with an external one.  This is a file containing Swagger output.</td></tr>
