@@ -1,4 +1,4 @@
-# Centrify OAuth Service for Centirfy CLI
+# Centrify OAuth Service for Centrify CLI
 Before Centrify CLI can use OAuth against the service, the service must be configured. To configure the service, perform the following steps.
 The following documentation provides details about the Centrify OAuth service components:
 * Adding the OAuth Web Application
