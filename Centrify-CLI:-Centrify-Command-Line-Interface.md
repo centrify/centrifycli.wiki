@@ -54,22 +54,22 @@ Most options can be saved in the configuration files centrifycli.config and cent
 <table>
         <tr><th width="30%">Option</th><th>Description</th></tr>
         <tr><td colspan="2"><b>Connection And Destination</b></td></tr>
-        <tr><td>-url | --url              </td><td>Centrify service URL.</td></tr>
         <tr><td>-t | --timeout            </td><td>Time in seconds to wait for responses, default: 60.  -1 is infinite (although the service times out after 5 minutes.)</td></tr>
+        <tr><td>-url | --url              </td><td>Centrify service URL.</td></tr>
         <tr><td colspan="2"><b>Centrify REST API JSON Input (in order of precedence)</b></td></tr>        
+        <tr><td>-f | --file               </td><td>Loads JSON from specified file.</td></tr>
         <tr><td>-i | --stdin              </td><td>Reads JSON from STDIN for the command. Without this, pipes/stdin are ignored.</td></tr>
         <tr><td>-j | --json               </td><td>Json from single command line argument</td></tr>
-        <tr><td>-f | --file               </td><td>Loads JSON from specified file.</td></tr>
         <tr><td>-ja | --jarg              </td><td>Builds JSON from one or more command line args</td></tr>
         <tr><td colspan="2"><b>Authentication</b></td></tr>
-        <tr><td>-u | --user               </td><td>Authorized user (oauth or interactive) to run the command as.</td></tr>
+        <tr><td>-app | --appid            </td><td>OAuth application ID.</td></tr>
         <tr><td>-pw | --password          </td><td>User secret (OAuth) or password (interactive).</td></tr>
         <tr><td>-token | --token          </td><td>OAuth Token or response URI. Enclosed in quotes. Can be saved to config with saveToken command.</td></tr>
-        <tr><td>-app | --appid            </td><td>OAuth application ID.</td></tr>
+        <tr><td>-u | --user               </td><td>Authorized user (oauth or interactive) to run the command as.</td></tr>
         <tr><td colspan="2"><b>Configuration</b></td></tr>        
+        <tr><td>-o | --overwrite          </td><td>Enables overwrite of the current configuration/default profile on save.</td></tr>
         <tr><td>-p | --profile            </td><td>Profile name to load/save.</td></tr>
         <tr><td>-s | --silent             </td><td>Only displays REST/error output, no progress/troubleshooting text.</td></tr>
-        <tr><td>-o | --overwrite          </td><td>Enables overwrite of the current configuration/default profile on save.</td></tr>
         <tr><td>-savepw | --savepassword  </td><td>Persists password (in clear text) to config/profile when saved.  <b><i>This is not recommended; it may potentially compromise the security of your Centrify service to have a clear text password persisted on a machine.</i></b></td></tr>
         <tr><td>-? | -h | --help          </td><td>Shows help information.</td></tr>
         <tr><td colspan="2"><b>Internal (not generally needed)</b></td></tr>        
