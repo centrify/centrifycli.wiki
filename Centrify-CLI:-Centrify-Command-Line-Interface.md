@@ -103,7 +103,7 @@ OAuth allows for authenticating a token that will time out eventually (five hour
 
 _**Warning: If/when the token expires, it is still the default authentication mechanism for the profile or configuration.  Pass an empty value to clear it.)**_
 
-Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centirfy CLI]] for more information about configuring the service and using tokens with Centrify CLI.
+Before Centrify CLI can use OAuth against the service, the service must be configured.  See [[Configuring Centrify Service OAuth for Centrify CLI]] for more information about configuring the service and using tokens with Centrify CLI.
 
 ### User/Password Authentication
 The alternative to OAuth is to specify the user name and password using -u and -pw. These can be stored in the configuration or in a profile, such that they need not be provided each time. **Note**: Users that require MFA cannot authenticate through this method. Additionally, the password will not be saved to config by default, you must provide the `-savepw` option to do so (not recommended) and that will save the password in clear text.
