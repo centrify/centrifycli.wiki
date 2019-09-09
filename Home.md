@@ -1,4 +1,4 @@
-Welcome to the Centrify CLI wiki!
+Welcome to the Centrify CLI wiki.
 
 ***
 
