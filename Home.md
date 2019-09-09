@@ -6,6 +6,6 @@ Pages:
 
 [[Centrify CLI: Centrify Command Line Interface]]
 
-[[Configuring Centrify Service OAuth for Centirfy CLI]]
+[[Configuring Centrify Service OAuth for Centrify CLI]]
 
 [[To Do List]]
