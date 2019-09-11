@@ -19,7 +19,9 @@ Each invocation requires a command and optional parameters.
 There is one command per invocation. It must be the first parameter, with no prefacing punctuation such as `ccli listConfig`:
 
 * Running an API
-  * Specify the API path as documented on the Centrify Developers site: https://developer.centrify.com/reference (example: `/UserMgmt/GetUserInfo`).
+  * Specify the API path as documented on the Centrify Developers site: https://developer.centrify.com/reference (example: `/sysinfo/version`).
+  * If an API requires URL arguments, specify the arguments in the API path: `/UserMgmt/GetUserInfo?id=user@foo.com`
+  * If an API has payload, use the various command line options for providing the payload to the API.
 
 * Saving/Loading default configurations are as follows:
   * listConfig: Lists the current config from {UserHome}centrifycli.config. This is a JSON file you can edit directly as well.
