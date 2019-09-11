@@ -2,4 +2,4 @@
 * Add support for OAuth refresh tokens
 * Add full MFA support for user/pwd login
 * Make OAuth scope configurable.
-
+* Add bootstrap verb that: prompts for tenant admin credentials, logins in as the admin, then set of the OAuthClient needed for CCLI.
