@@ -3,3 +3,4 @@
 * Add full MFA support for user/pwd login
 * Make OAuth scope configurable.
 * Add bootstrap verb that: prompts for tenant admin credentials, logins in as the admin, then set of the OAuthClient needed for CCLI.
+* Save config to a directory rather than at user root.
