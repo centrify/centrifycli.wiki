@@ -4,6 +4,7 @@
 * Make OAuth scope configurable.
 * Save config to a directory rather than at user root.
 * Support API challenges when in interactive mode.
+* Command history (bash like)
 
 # Completed
 * Add full MFA support for user/pwd login
