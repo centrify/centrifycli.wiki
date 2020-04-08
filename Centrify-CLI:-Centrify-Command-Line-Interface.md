@@ -117,11 +117,11 @@ Profiles hold server connection parameters. These are for users switching betwee
 Create a profile by setting the appropriate configuration through command line args and use 'saveprofile'.
 
 `OAuth version:
-  ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com -app MyCliApp
+  ccli saveprofile -p MyProfile -url https://myco.my.centrify.net -u myuser@myco.com -app MyCliApp
   ccli requesttoken -p MyProfile
 
 User version:
-  ccli saveprofile -p MyProfile -url https://myco.my.centrify.com -u myuser@myco.com`
+  ccli saveprofile -p MyProfile -url https://myco.my.centrify.net -u myuser@myco.com`
 
 ### List of Existing Profiles
 Use the 'listprofiles' command: `ccli listprofiles`
@@ -144,10 +144,10 @@ Provide profile command line arg with the name of the Profile: `ccli /UserMgmt/G
 Exception: Exception: Invalid URI: The format of the URI could not be determined.'
 
 **Running with command-line authentication**:
-`ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}" -user admin@myco.com -pw supersecretpwd -url https://myco.my.centrify.com`
+`ccli /ServerManage/GetSecretsAndFolders -j "{'Parent': ''}" -user admin@myco.com -pw supersecretpwd -url https://myco.my.centrify.net`
 
 **Saving Authentication to the default configuration**:
-`ccli saveConfig -user admin@myco.com -url https://myco.my.centrify.com`
+`ccli saveConfig -user admin@myco.com -url https://myco.my.centrify.net`
 
 **Running with the configured (_non-explicit_) authentication**:
 This time it picks it up from the configuration file at ${UserHome}/centrifycli.config
